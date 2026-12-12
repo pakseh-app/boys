@@ -1,0 +1,308 @@
+BARBERBOYS — LANGKAH UPLOAD KE GITHUB PAGES + SUPABASE BARU
+============================================================
+
+Paket ini berisi:
+- barberboys-siap-upload.zip  -> file situs (upload ke GitHub)
+- SETUP-SUPABASE.sql          -> setup database awal (sekali)
+- SETUP-KASIR.sql             -> setup fitur Kasir (sekali)
+- SETUP-KASIR-BATAL.sql       -> update v1.2 Batalkan Transaksi
+- SETUP-UPAH-PER-LAYANAN.sql  -> update v1.3 upah per layanan
+- barberboys-siap-upload-v1.4.zip -> update v1.4 struk rata tengah
+- LANGKAH-UPLOAD.txt          -> file ini
+
+Urutan kerjanya: Supabase dulu, baru GitHub. Kira-kira 15 menit.
+
+============================================================
+UPDATE v1.4 — CETAK STRUK RATA TENGAH DI KERTAS APA PUN
+============================================================
+Perbaikan: tombol "Cetak Biasa" sekarang menaruh blok struk
+tepat di TENGAH kertas berapa pun ukurannya — 58mm, 80mm,
+maupun A4/Letter bila printer/driver mengabaikan ukuran kertas
+struk. Margin kiri dan kanan sama besar, tidak lagi menempel
+di pojok kiri atas dengan ruang kosong besar di kanan. Di
+kertas lebar (A4/Letter) blok struk otomatis diperbesar
+supaya teks tetap jelas terbaca, tidak kecil. Cetak ke
+printer kasir Bluetooth (RawBT) dan Unduh Struk PNG tidak
+berubah. Update ini mencakup semua fitur v1.3.
+
+LANGKAH:
+1. SQL: TIDAK ada SQL baru di v1.4. Tetapi bila
+   SETUP-UPAH-PER-LAYANAN.sql (v1.3) BELUM pernah
+   dijalankan, jalankan dulu file itu sekali — langkah itu
+   tetap diperlukan untuk fitur upah per layanan dan
+   Batalkan Transaksi. Bila sudah pernah, lewati.
+   JANGAN upload file SQL ke GitHub.
+2. Upload ulang situs: ekstrak
+   barberboys-siap-upload-v1.4.zip, upload index.html,
+   konfigurasi.js, dan folder assets ke repo boys
+   (menimpa yang lama), Commit. Tunggu 1-2 menit,
+   muat ulang keras (Ctrl + Shift + R).
+3. APK tidak perlu diganti — aplikasi Android membuka
+   situs yang sama.
+4. Tes cetak: Admin -> Kasir -> buat 1 transaksi (atau buka
+   struk dari Transaksi Terakhir) -> "Cetak Biasa" ->
+   pratinjau cetak harus menunjukkan struk gaya Klasik
+   Tegas tepat di tengah kertas dengan margin kiri-kanan
+   sama, termasuk bila ukuran kertas di pratinjau A4.
+   Bila masih tampil gaya lama di pojok kiri, berarti
+   upload belum terpasang / cache lama: tunggu 1-2 menit
+   lalu muat ulang keras lagi.
+   Sesudah tes, batalkan transaksi tes lewat tombol
+   "Batalkan" supaya saldo dan hitungan kepala bersih.
+
+============================================================
+UPDATE v1.3 — STRUK KLASIK TEGAS + UPAH PER LAYANAN
+============================================================
+Fitur baru:
+- Struk gaya "Klasik Tegas": font monospace jelas ala struk
+  kasir klasik, nama toko besar tebal di tengah, garis
+  pemisah putus-putus, nilai penting + harga tebal, TOTAL
+  paling besar. Berlaku untuk pratinjau, cetak biasa, PNG,
+  dan printer kasir Bluetooth. Teks struk berada di tengah
+  kertas (margin kanan-kiri sama).
+- Upah kapster diatur PER LAYANAN: Admin -> Pengaturan ->
+  "Upah Kapster per Layanan" (mis. potong dewasa Rp8.000,
+  semir lebih besar). Upah satu transaksi = jumlah upah
+  layanan-layanannya. Di Kasir tampil perkiraan upah sebelum
+  disimpan, dan untuk bayar tunai bisa isi "Uang Diterima"
+  supaya kembalian tercetak di struk.
+- Update ini SEKALIGUS mencakup v1.2 (Batalkan Transaksi).
+
+LANGKAH:
+1. SQL (urutan penting):
+   - Bila SETUP-KASIR-BATAL.sql BELUM pernah dijalankan,
+     jalankan dulu file itu sekali. Bila sudah, lewati.
+   - Lalu jalankan SETUP-UPAH-PER-LAYANAN.sql sekali
+     (SQL Editor -> New query -> tempel seluruh isi -> Run).
+     File ini aman diulang dan tidak menimpa upah yang
+     sudah diubah admin. JANGAN upload file SQL ke GitHub.
+   Catatan: SETUP-UPAH-PER-LAYANAN.sql sebenarnya sudah
+   mencakup isi SETUP-KASIR-BATAL.sql, jadi menjalankan
+   SETUP-UPAH-PER-LAYANAN.sql saja pun cukup — tetapi
+   urutan di atas paling aman.
+2. Upload ulang situs: ekstrak
+   barberboys-siap-upload-v1.3.zip, upload index.html,
+   konfigurasi.js, dan folder assets ke repo boys
+   (menimpa yang lama), Commit. Tunggu 1-2 menit,
+   muat ulang keras (Ctrl + Shift + R).
+3. APK tidak perlu diganti — aplikasi Android membuka
+   situs yang sama; tombol cetak struk tetap bekerja.
+4. Atur upah: Admin -> Pengaturan -> "Upah Kapster per
+   Layanan" -> isi upah tiap layanan -> "Simpan Upah per
+   Layanan". Awalnya semua layanan = tarif per kepala yang
+   berlaku (Rp8.000). Upah cadangan per kepala tetap ada
+   untuk layanan yang belum punya upah khusus.
+5. Tes: Admin -> Kasir -> pilih kapster -> centang 2
+   layanan (mis. potong + semir) -> perkiraan upah harus
+   sama dengan jumlah upah kedua layanan -> isi Uang
+   Diterima -> kembalian tampil -> "Selesai & Cetak
+   Struk". Struk baru harus tampil di tengah dengan
+   Kembalian tercetak.
+6. Cek dompet: Admin -> Dompet Kapster -> saldo kapster
+   bertambah sebesar upah hasil hitungan (bukan tarif
+   per kepala lagi).
+7. Tes cetak: tombol "Cetak ke Printer Kasir (Bluetooth)"
+   -> struk keluar dengan nama toko besar tebal dan TOTAL
+   besar, teks di tengah kertas.
+   Sesudah tes, batalkan transaksi tes lewat tombol
+   "Batalkan" supaya saldo dan hitungan kepala bersih.
+
+============================================================
+UPDATE v1.2 — BATALKAN TRANSAKSI KASIR
+============================================================
+Fitur baru: tombol "Batalkan" pada tiap transaksi di
+Admin -> Kasir -> Transaksi Terakhir. Untuk salah catat
+(salah kapster/total) dan untuk transaksi tes: saldo
+kapster dikembalikan otomatis, transaksi tidak dihitung
+sebagai kepala/pemasukan, dan booking terkait kembali
+ke status dikonfirmasi (stempel member ditarik kembali).
+
+1. Jalankan SETUP-KASIR-BATAL.sql SEKALI di Supabase
+   (SQL Editor -> New query -> tempel seluruh isi -> Run).
+   JANGAN upload file SQL ini ke GitHub.
+2. Upload ulang situs: ekstrak
+   barberboys-siap-upload-v1.2.zip, upload index.html,
+   konfigurasi.js, dan folder assets ke repo boys
+   (menimpa yang lama), Commit. Tunggu 1-2 menit,
+   muat ulang keras (Ctrl + Shift + R).
+3. APK tidak perlu diganti — aplikasi Android membuka
+   situs yang sama, tombol Batalkan otomatis muncul.
+4. Tes: buat 1 transaksi -> di Transaksi Terakhir tekan
+   Batalkan -> isi alasan "transaksi tes" -> "Ya,
+   Batalkan Transaksi". Saldo kapster harus kembali
+   seperti sebelum transaksi dan Kepala Hari Ini
+   berkurang 1.
+
+============================================================
+UPDATE KASIR + DOMPET KAPSTER (untuk situs yang sudah live)
+============================================================
+Fitur baru: menu Kasir (selesai potong -> pilih kapster ->
+cetak struk printer kasir 58mm/80mm), gaji kapster per kepala
+(awal Rp8.000, bisa diubah admin), dan Dompet Kapster (saldo
+bertambah otomatis tiap selesai memotong, bisa dibayar lewat
+tombol Bayar Gaji).
+
+1. Jalankan SQL kasir SEKALI:
+   - Buka dashboard Supabase proyek barberboys ->
+     "SQL Editor" -> "New query".
+   - Buka file SETUP-KASIR.sql, salin SELURUH isinya, tempel,
+     klik "Run". Tunggu "Success".
+   - JANGAN upload SETUP-KASIR.sql ke GitHub/repo publik.
+2. Upload ulang situs: ekstrak barberboys-siap-upload.zip,
+   upload index.html, konfigurasi.js, dan folder assets ke
+   repo pakseh-app/boys (file lama tertimpa), Commit.
+   Tunggu 1-2 menit, muat ulang keras (Ctrl + Shift + R).
+   Sebelum SQL kasir dijalankan, menu Kasir/Dompet hanya
+   menampilkan panduan ini — fitur lain tetap jalan normal.
+3. Pasang APK BARBERBOYS-v1.1.apk (menimpa v1.0, notifikasi
+   booking tetap jalan; v1.1 menambah tombol cetak struk).
+4. Atur tarif: Admin -> Pengaturan -> "Upah Kapster per
+   Kepala" (awal Rp8.000). Tarif baru berlaku untuk transaksi
+   berikutnya; transaksi lama tidak berubah.
+5. Tes kasir 1x: Admin -> Kasir -> pilih kapster -> centang
+   layanan -> Selesai & Cetak Struk. Struk tampil dan saldo
+   kapster bertambah sesuai tarif.
+6. Cek dompet: Admin -> Dompet Kapster -> saldo kapster
+   bertambah. Tes Bayar Gaji nominal kecil (mis. Rp1.000)
+   -> saldo berkurang dan tercatat di riwayat.
+   Catatan: transaksi tes ini nyata dan tercatat — sesudah
+   tes, batalkan lewat tombol "Batalkan" di Transaksi
+   Terakhir (update v1.2) supaya saldo dan hitungan kepala
+   bersih kembali.
+
+TES CETAK PRINTER KASIR (printer thermal Bluetooth):
+1. Nyalakan printer kasir, pasangkan (pairing) ke HP lewat
+   Pengaturan Bluetooth HP.
+2. Pasang aplikasi RawBT dari Play Store (gratis), buka,
+   pilih printer Bluetooth tadi, atur lebar kertas sesuai
+   printer (58mm atau 80mm).
+3. Di aplikasi BARBERBOYS -> Admin -> Kasir -> buat 1
+   transaksi -> tombol "Cetak ke Printer Kasir (Bluetooth)".
+   Struk harus keluar dari printer kasir.
+4. Bila RawBT belum terpasang, aplikasi menampilkan tombol
+   memasang RawBT dari Play Store.
+5. Jalur cadangan: tombol "Cetak Biasa" memakai layanan
+   cetak Android (untuk printer yang terdaftar di HP).
+   Di web/browser biasa, tombol yang sama membuka dialog
+   cetak browser dengan ukuran kertas 58mm/80mm.
+6. Ukuran kertas bisa diganti kapan saja di menu Kasir
+   (tombol 58mm / 80mm) atau Admin -> Pengaturan.
+
+============================================================
+UPLOAD ULANG PERBAIKAN (bila situs menampilkan "Gagal memuat
+data" padahal SQL sudah berhasil)
+============================================================
+Paket ini adalah versi perbaikan. konfigurasi.js di dalamnya
+SUDAH terisi URL + kunci proyek barberboys saat ini — tidak
+perlu edit apa pun lagi, dan SQL TIDAK perlu dijalankan ulang.
+
+1. Ekstrak barberboys-siap-upload.zip.
+2. Buka repo GitHub pakseh-app/boys -> "Add file" ->
+   "Upload files".
+3. Pilih: index.html, konfigurasi.js, dan folder assets
+   (beserta seluruh isinya). File lama tertimpa otomatis.
+4. Klik "Commit changes".
+5. Tunggu 1-2 menit, buka https://pakseh-app.github.io/boys/
+   lalu muat ulang keras: Ctrl + Shift + R.
+   Beranda harus menampilkan layanan & harga dari database.
+6. Lanjut ke LANGKAH 6 (domain) dan LANGKAH 7 (tes +
+   pengaturan awal) di bawah bila belum dilakukan.
+
+------------------------------------------------------------
+LANGKAH 1 — BUAT PROYEK SUPABASE BARU
+------------------------------------------------------------
+1. Buka supabase.com, login dengan akun email baru.
+2. Klik "New project".
+3. Name: barberboys. Database Password: buat password kuat,
+   SIMPAN baik-baik. Region: Southeast Asia (Singapore).
+4. Klik "Create new project", tunggu sampai selesai dibuat.
+
+------------------------------------------------------------
+LANGKAH 2 — JALANKAN SQL SETUP (SEKALI SAJA)
+------------------------------------------------------------
+1. Di proyek barberboys -> menu "SQL Editor" -> "New query".
+2. Buka file SETUP-SUPABASE.sql, salin SELURUH isinya, tempel
+   di SQL Editor.
+3. Klik "Run". Tunggu sampai muncul "Success".
+   File ini membuat 11 tabel, fungsi PIN, tempat foto, dan data
+   awal (layanan, kapster, galeri, promo, pengaturan).
+4. JANGAN upload file SETUP-SUPABASE.sql ke GitHub/repo publik.
+   File itu hanya untuk dijalankan di Supabase.
+
+------------------------------------------------------------
+LANGKAH 3 — AMBIL URL + KUNCI, PASANG KE SITUS
+------------------------------------------------------------
+1. Di proyek barberboys -> "Settings" -> "API".
+2. Salin dua hal ini:
+   - Project URL (bentuknya https://xxxx.supabase.co)
+   - anon public key (kunci panjang di bagian API Keys)
+3. Untuk proyek barberboys saat ini, konfigurasi.js di paket
+   ini SUDAH terisi URL + kuncinya — langkah ini boleh
+   dilewati. Cara manual (bila ganti proyek): sesudah
+   Langkah 4, buka file konfigurasi.js di repo GitHub, ganti
+   nilai SUPABASE_URL dan SUPABASE_ANON_KEY dengan URL +
+   kunci tadi, lalu "Commit changes".
+
+------------------------------------------------------------
+LANGKAH 4 — UPLOAD KE GITHUB
+------------------------------------------------------------
+1. Buka github.com -> "New repository".
+2. Nama repo bebas, misalnya: barberboys-web. Pilih Public.
+   Klik "Create repository".
+3. Ekstrak barberboys-siap-upload.zip di HP/komputer.
+4. Di repo baru -> "uploading an existing file" -> pilih semua
+   isi hasil ekstrak: index.html, konfigurasi.js, dan folder
+   assets (beserta isinya).
+5. Klik "Commit changes".
+
+------------------------------------------------------------
+LANGKAH 5 — AKTIFKAN GITHUB PAGES
+------------------------------------------------------------
+1. Di repo -> "Settings" -> "Pages".
+2. Source: "Deploy from a branch". Branch: main, folder: / (root).
+3. Klik "Save". Tunggu 1-2 menit, situs tampil di alamat
+   https://pakseh-app.github.io/barberboys-web/
+   (sesuaikan nama repo).
+
+------------------------------------------------------------
+LANGKAH 6 — PASANG DOMAIN barberboys.pakseh.web.id
+------------------------------------------------------------
+1. Di DewaBiz (pengelola DNS pakseh.web.id) -> DNS Management:
+   tambah record baru:
+   - Type: CNAME
+   - Name/Host: barberboys
+   - Value/Target: pakseh-app.github.io
+2. Di GitHub repo -> Settings -> Pages -> Custom domain:
+   isi barberboys.pakseh.web.id -> Save.
+3. Tunggu sertifikat HTTPS terbit (bisa 10 menit sampai
+   beberapa jam), lalu centang "Enforce HTTPS".
+
+------------------------------------------------------------
+LANGKAH 7 — TES + PENGATURAN AWAL (PENTING)
+------------------------------------------------------------
+1. Buka https://barberboys.pakseh.web.id dari HP lain.
+2. Coba booking 1x sampai tombol WhatsApp terbuka.
+3. Masuk Admin: gulir ke bawah, klik "Admin" (atau buka
+   alamat situs ditambah #admin). Masukkan PIN admin yang
+   sama seperti PIN sementara lama.
+4. Di Admin -> Pengaturan:
+   - GANTI PIN admin (wajib, PIN awal masih PIN sementara).
+   - Ganti nomor WhatsApp toko (data awal masih nomor contoh
+     0812-3456-7890 — booking akan terkirim ke nomor itu
+     kalau belum diganti).
+   - Upload gambar QRIS toko.
+   - Sesuaikan alamat, jam buka, layanan, dan kapster.
+5. Cek Admin -> Supabase: semua tabel berstatus "Sudah ada".
+
+CATATAN:
+- Booking, member, voucher, ulasan, dan foto pelanggan mulai
+  dari kosong (proyek lama sudah terhapus). Layanan, kapster,
+  galeri, dan promo sudah terisi data awal seperti dulu.
+- Foto bawaan aplikasi sudah ikut. Foto yang dulu pernah
+  diupload (foto kapster/galeri/QRIS/foto pelanggan lama)
+  tidak ikut pindah — upload ulang lewat Admin.
+- Kalau situs menampilkan pesan "Konfigurasi Supabase belum
+  diisi", berarti konfigurasi.js di repo masih kosong —
+  upload ulang konfigurasi.js dari paket ini.
+- Kalau situs menampilkan "Gagal memuat data", muat ulang
+  keras dulu (Ctrl + Shift + R) supaya cache lama bersih.
