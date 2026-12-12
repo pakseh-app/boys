@@ -8,9 +8,69 @@ Paket ini berisi:
 - SETUP-KASIR-BATAL.sql       -> update v1.2 Batalkan Transaksi
 - SETUP-UPAH-PER-LAYANAN.sql  -> update v1.3 upah per layanan
 - barberboys-siap-upload-v1.4.zip -> update v1.4 struk rata tengah
+- barberboys-siap-upload-v1.5.zip -> update v1.5 printer Bluetooth langsung
+- BARBERBOYS-v1.2.apk          -> aplikasi Android (cetak Bluetooth langsung)
 - LANGKAH-UPLOAD.txt          -> file ini
 
 Urutan kerjanya: Supabase dulu, baru GitHub. Kira-kira 15 menit.
+
+============================================================
+UPDATE v1.5 + APK v1.2 — PRINTER KASIR BLUETOOTH LANGSUNG
+============================================================
+Baru: aplikasi Android sekarang konek LANGSUNG ke mesin
+printer kasir lewat Bluetooth, tanpa aplikasi RawBT.
+Di Admin -> Kasir ada bagian "Printer Kasir Bluetooth":
+Pilih Printer (daftar yang sudah terpasang), Cari Printer
+Baru (memindai perangkat di sekitar dan pairing dari
+dalam aplikasi), dan Tes Cetak. Pilihan printer tersimpan
+di HP kasir. Tombol "Cetak ke Printer Kasir (Bluetooth)"
+memakai jalur langsung ini; RawBT tetap tersedia sebagai
+cadangan bila jalur langsung gagal. Byte struknya sama
+persis seperti sebelumnya (Klasik Tegas, blok tengah,
+margin kiri-kanan sama, 58mm/80mm).
+
+SOAL KODE PIN PAIRING (penting, supaya tidak kaget):
+- Printer tanpa PIN (kebanyakan printer thermal kasir):
+  pairing OTOMATIS PENUH — ketuk nama printer, langsung
+  terpasang dan terpilih, tanpa kode apa pun.
+- Printer yang meminta PIN: aplikasi mencoba memasok
+  PIN umum 0000 lalu 1234 secara otomatis. Bila sistem
+  Android tetap menampilkan dialog kode, masukkan 0000
+  atau 1234 SEKALI saja — dialog itu dari sistem
+  Android/printernya, bukan dari aplikasi, dan sesudah
+  terpasang tidak pernah diminta lagi.
+
+LANGKAH:
+1. Pasang BARBERBOYS-v1.2.apk di HP kasir (menimpa v1.1,
+   data dan notifikasi tetap). Izinkan perangkat
+   terdekat/Bluetooth bila diminta.
+2. Upload ulang situs: ekstrak
+   barberboys-siap-upload-v1.5.zip, upload index.html,
+   konfigurasi.js, dan folder assets ke repo boys
+   (menimpa yang lama), Commit. Tunggu 1-2 menit.
+   SQL TIDAK berubah di update ini (bila
+   SETUP-UPAH-PER-LAYANAN.sql belum pernah dijalankan
+   sukses, langkah itu tetap diperlukan sekali — lihat
+   bagian v1.4 di bawah).
+3. Tes printer (sekali saja, sebelum transaksi asli):
+   nyalakan printer kasir -> buka APK -> Admin -> Kasir
+   -> bagian Printer Kasir Bluetooth -> "Cari Printer
+   Baru" -> ketuk nama printermu -> bila diminta kode
+   masukkan 0000 atau 1234 -> sesudah "terpasang dan
+   terpilih", tekan "Tes Cetak". Struk tes kecil harus
+   keluar dari printer. Bila printer sudah pernah
+   terpasang dengan HP, cukup "Pilih Printer" lalu
+   ketuk namanya.
+4. Sesudah tes berhasil, tombol "Cetak ke Printer Kasir
+   (Bluetooth)" di struk transaksi langsung mencetak ke
+   printer itu. Bila suatu saat gagal, pesan sebabnya
+   tampil di aplikasi (printer mati, kertas habis,
+   terlalu jauh, Bluetooth mati) dan ada tombol
+   "Cetak via RawBT (Cadangan)".
+5. Bila tes gagal: kirim tangkapan layar pesan error
+   yang tampil di bagian Printer Kasir Bluetooth,
+   sebutkan merek/tipe printer dan lebar kertasnya
+   (58mm/80mm).
 
 ============================================================
 UPDATE v1.4 — CETAK STRUK RATA TENGAH DI KERTAS APA PUN
@@ -31,6 +91,11 @@ LANGKAH:
    dijalankan, jalankan dulu file itu sekali — langkah itu
    tetap diperlukan untuk fitur upah per layanan dan
    Batalkan Transaksi. Bila sudah pernah, lewati.
+   CATATAN 2026-12-12: versi lama file SQL itu sempat gagal
+   dengan error 42883 di tengah jalan. File-nya sudah
+   diperbaiki — bila kamu mengalami error itu, jalankan
+   ulang SELURUH isi file yang baru; aman walau yang lama
+   sempat sebagian jalan.
    JANGAN upload file SQL ke GitHub.
 2. Upload ulang situs: ekstrak
    barberboys-siap-upload-v1.4.zip, upload index.html,
