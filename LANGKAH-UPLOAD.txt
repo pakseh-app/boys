@@ -10,9 +10,103 @@ Paket ini berisi:
 - barberboys-siap-upload-v1.4.zip -> update v1.4 struk rata tengah
 - barberboys-siap-upload-v1.5.zip -> update v1.5 printer Bluetooth langsung
 - BARBERBOYS-v1.2.apk          -> aplikasi Android (cetak Bluetooth langsung)
+- SETUP-MEMBER.sql             -> update v1.6 notifikasi + profil member (sekali)
+- barberboys-siap-upload-v1.6.zip -> update v1.6 member lengkap + Download
+- BARBERBOYS-v1.3.apk          -> aplikasi Android (tanpa notifikasi permanen,
+                                  notifikasi member, Bluetooth langsung)
 - LANGKAH-UPLOAD.txt          -> file ini
 
 Urutan kerjanya: Supabase dulu, baru GitHub. Kira-kira 15 menit.
+
+============================================================
+UPDATE v1.6 + APK v1.3 — MEMBER LENGKAP, TANPA NOTIFIKASI
+PERMANEN, TOMBOL DOWNLOAD APLIKASI
+============================================================
+Baru di situs v1.6:
+- Tombol Login/Logout member yang jelas di header. Sesudah
+  login tampil lonceng notifikasi, nama member, dan Logout.
+- Menu Member: Profil Saya (nama, nomor HP, stempel,
+  voucher potong gratis, ubah nama, ganti PIN, logout),
+  Notifikasi, dan "Booking Saya" dengan status yang sangat
+  jelas: "Menunggu ACC" (belum disetujui admin),
+  "Sudah ACC" (dikonfirmasi), Selesai, Dibatalkan,
+  Menunggu Pembatalan. Ada tombol Booking Lagi.
+- Admin: booking yang menunggu punya tombol besar
+  "ACC Booking" dan "Tolak Booking".
+- Notifikasi member di aplikasi: booking diterima/menunggu
+  ACC, sudah di-ACC, ditolak/dibatalkan, selesai + stempel
+  bertambah, voucher potong gratis didapat. Lonceng
+  menunjukkan jumlah yang belum dibaca.
+- SEMUA YANG SUDAH LOGIN TETAP LOGIN: sesi member tersimpan
+  permanen di perangkat (tanpa kedaluwarsa, PIN tidak
+  diminta ulang; hanya tombol Logout yang mengakhiri).
+  PIN admin juga diingat di perangkat itu sehingga Admin
+  langsung terbuka; tombol "Keluar Admin" menghapus
+  ingatan itu. Ini PER PERANGKAT — sebaiknya hanya HP
+  kasir/admin yang mengingat PIN admin.
+- Tombol "Download Aplikasi" ringkas di header (HP:
+  "Download") dan di Profil member, TIDAK mengganggu
+  beranda (bukan banner, tidak melayang, slider/layanan/
+  kapster tidak bergeser). Admin mengatur di Admin ->
+  Pengaturan: kolom "Link Download Aplikasi" (tempel link
+  file APK, mis. Google Drive/GitHub) + saklar
+  "Tampilkan Tombol Download". Tombol hanya tampil bila
+  saklar aktif DAN link terisi; nonaktif/kosong = tombol
+  hilang dari semua tempat tanpa menghapus link tersimpan.
+
+Baru di APK v1.3:
+- NOTIFIKASI PERMANEN "BARBERBOYS aktif — Memantau
+  booking baru" SUDAH TIDAK ADA. Tidak ada lagi notifikasi
+  menetap di layar kunci/daftar notifikasi.
+- Pemeriksaan latar sekarang berkala +-15 menit
+  (JobScheduler, batas minimum Android) + pemeriksaan
+  langsung setiap aplikasi dibuka/dibawa ke depan.
+  TUKARANNYA (jujur): tanpa notifikasi permanen,
+  pemeriksaan latar bukan lagi +-3 menit, jadi notifikasi
+  booking bisa terlambat sampai +-15 menit bila aplikasi
+  tidak dibuka. Membuka aplikasi memicu pemeriksaan
+  langsung. Penghemat baterai HP tertentu bisa menunda
+  lebih lama; bila perlu, izinkan aplikasi berjalan di
+  latar belakang di pengaturan baterai HP.
+- Notifikasi yang muncul hanya kejadian sebenarnya,
+  dengan nada BARBERBOYS: booking baru (admin),
+  permintaan pembatalan (admin), dan untuk member yang
+  login di HP itu: booking menunggu ACC / sudah di-ACC /
+  ditolak / selesai / voucher gratis. Ketuk notifikasi
+  member membuka menu Member (Booking Saya). Logout
+  menghentikan notifikasi member di HP itu. Notifikasi
+  admin dan member tidak saling mengganggu.
+- Cetak Bluetooth langsung + pairing dari aplikasi tetap
+  seperti v1.2.
+
+LANGKAH (urut, sekali saja):
+1. Jalankan SETUP-MEMBER.sql sekali di Supabase
+   (SQL Editor -> tempel isi file -> Run). Aman sesudah
+   semua SQL sebelumnya; boleh dijalankan ulang.
+   SEBELUM SQL ini dijalankan situs tetap berfungsi:
+   status ACC + tombol ACC/Tolak sudah jalan, hanya
+   notifikasi member dan ubah nama/ganti PIN yang
+   menampilkan panduan menjalankan SQL ini.
+2. Upload ulang situs: ekstrak
+   barberboys-siap-upload-v1.6.zip, upload index.html,
+   konfigurasi.js, dan folder assets ke repo boys
+   (menimpa yang lama), Commit. Tunggu 1-2 menit.
+   (Update ini sekaligus mencakup v1.5/v1.4/v1.3/v1.2;
+   bila SETUP-UPAH-PER-LAYANAN.sql versi perbaikan belum
+   pernah sukses, langkah itu tetap diperlukan sekali.)
+3. Pasang BARBERBOYS-v1.3.apk menimpa v1.2 (data,
+   pilihan printer, dan sesi login tetap). Buka aplikasi
+   sekali: notifikasi permanen lama hilang.
+4. Tes member: Login (nomor HP + PIN member) -> buat
+   booking -> status "Menunggu ACC" + notifikasi muncul
+   -> dari Admin tekan "ACC Booking" -> member melihat
+   "Sudah ACC" + notifikasi (lonceng di aplikasi dan
+   notifikasi sistem di HP member). Tutup dan buka lagi
+   aplikasi: tetap login tanpa PIN.
+5. Tes Download (opsional): Admin -> Pengaturan -> isi
+   "Link Download Aplikasi" + saklar aktif -> Simpan ->
+   tombol Download tampil di header. Matikan saklar ->
+   tombol hilang, link tetap tersimpan.
 
 ============================================================
 UPDATE v1.5 + APK v1.2 — PRINTER KASIR BLUETOOTH LANGSUNG
